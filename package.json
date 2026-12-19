@@ -1,0 +1,59 @@
+{
+  "name": "agh-craft-anything",
+  "version": "0.7.3",
+  "description": "Craft Anything 的本地 CLI 接入：研究与复刻任意网站、应用或游戏，内置 stdio MCP 桥接（mcp__craft__* 工具、模式热切换、工具白名单）与状态、子命令、官方构建安装工具。",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "SKILL.md",
+    "README.md",
+    "SETUP.md",
+    "LICENSE",
+    "mcp.json",
+    "scripts/install-cli.mjs",
+    "scripts/mirrors.mjs",
+    "scripts/mcp-bridge.cjs",
+    "scripts/mcp-server.cjs"
+  ],
+  "keywords": [
+    "agnes-plugin",
+    "craft-anything",
+    "reverse-engineering",
+    "mcp",
+    "evidence"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=22"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "Craft Anything 本地桥",
+          "summary": "把本地 craft-anything CLI 接进 AGH：stdio MCP 桥接（工具白名单与模式热切换）、状态自检、子命令执行与官方构建安装。",
+          "description": "上游插件用宿主自带的 mcp-client 把本地 craft-anything CLI 桥接成 mcp__craft__* 工具，并附带宿主路由、设置页与更新服务。AGH 插件面没有宿主路由和页面挂载点，因此这里保留真正干活的部分：mcp.json 声明 stdio 服务器 craft（scripts/mcp-server.cjs 解析 CLI 并交给 scripts/mcp-bridge.cjs 托管），bridge.json 白名单过滤 tools/list 并发 notifications/tools/list_changed，mode.json 变更由桥接在途排空后原地换子进程；craft_status 报告安装与依赖状态，craft_cli 原样执行子命令，craft_install 下载官方 release 并校验 SHA256，craft_mode 读写模式，craft_bridge 开关桥接并维护白名单。状态写在 <安装根>/mode.json、bridge.json、mcp.state.json；CLI 缺失时 MCP 会话仍然有效，工具调用返回可读错误文本。"
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills",
+      "mcp"
+    ],
+    "metadata": {
+      "displayName": "Craft Anything 本地桥",
+      "summary": "把本地 craft-anything CLI 接进 AGH：状态自检、子命令执行、官方构建安装、模式切换与 MCP 工具白名单。",
+      "description": "上游插件 的宿主工具、MCP 桥接配置与安装器在 AGH 上以五个工具呈现：craft_status、craft_cli、craft_install、craft_mode、craft_bridge，并附一份取证与复刻工作流技能。"
+    }
+  }
+}

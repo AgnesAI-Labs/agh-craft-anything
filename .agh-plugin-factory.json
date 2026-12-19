@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "agh-craft-anything",
+  "version": "0.7.3",
+  "canonicalId": "npm:dsh-craft-anything@0.7.3",
+  "originRepo": "Fanqi89/dsh-craft-anything",
+  "sourceDigest": "sha256:996ce6d7b09cdbff614258bf2302c7953df19422c6b09b7d08988664b1726f92",
+  "candidateDigest": "sha256:6862803a35f29544bc2b3d7e8d928ea2e28bad8557878af55ab7d9ea818158d9",
+  "updatedAt": "2026-12-19T15:43:09.506Z"
+}

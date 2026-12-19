@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "craft": {
+      "transport": "stdio",
+      "command": "node",
+      "args": ["./scripts/mcp-server.cjs"],
+      "description": "把本地 craft-anything CLI 暴露为 mcp__craft__* 工具；脚本内解析 CLI 路径并读取 <安装根>/mode.json 与 bridge.json。"
+    }
+  }
+}
